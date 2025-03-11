@@ -7,43 +7,4 @@ To move TCoin from one’s wallet to the TRINCI service wallet, an additional co
 The Mining Tool is a tool that allows the management of multiple nodes, controlling their state in the PoP, the available bitbel units, and offloading the mining test execution workload to a machine that is not already burdened with participating in the PoP.
 
 The Mining Tool operation is represented by the following flow:
-
-@startuml
-
-title Configuration, Mining, and PoP Participation Process
-
-actor User
-participant "TRINCI Node" as Node
-participant "Mining Tool" as Tool
-participant "DLT" as DLT
-
-== Configuration ==
-User -> Node : Start and configure
-Node -> DLT : Align to DLT state
-User -> Tool : Start and configure
-User -> Node : Associate user wallet - node wallet
-
-== Mining Flow ==
-Tool -> Node : Submit mining start transaction
-Node -> DLT : Forward mining start transaction
-DLT -> Node : Return receipt
-Node -> Tool : Return receipt with mining info
-Tool -> Tool : Start mining process with "challenge" from the receipt
-Tool -> Node : Submit proof verification transaction
-Node -> DLT : Forward verification transaction
-DLT -> Node : Verification transaction successfully executed
-Node -> Tool : Notify proof validity
-
-== PoP Participation ==
-Node -> DLT : Accumulate TCoin in stake through valid proofs
-DLT -> Node : Node becomes a PoP player
-loop Each Block
-  DLT -> DLT : Extract leader player
-  DLT -> Node : Designate leader for next block construction
-  loop For each transaction of the block
-    DLT -> DLT : Extract rewarded player
-    DLT -> Node : Player receives fuel ("bitbel") for the transaction
-  end
-end
-
-@enduml
+![uml](https://github.com/Affidaty-SpA/trinci3/blob/main/wiki/mining.png)
