@@ -11,6 +11,8 @@ The **Join Phase** allows a wallet to enter the pool of consensus participants (
   - If the wallet is already in the list, it updates its stake and resets its life points to 3.
   - If the wallet is not in the list, it adds the wallet to the player list, initializes its stake balance to `k`, and sets life points to 3.
 
+![join uml](https://github.com/Affidaty-SpA/trinci3/blob/main/wiki/join_phase.png)
+
 ---
 
 ### **Phase 2: Play Phase**
@@ -26,6 +28,8 @@ The leader is determined based on the stake of the players, and once a leader is
 4. The nodes vote on the proposed block.
 5. If the leader is not active, players can propose a replacement block.
 
+![play uml](https://github.com/Affidaty-SpA/trinci3/blob/main/wiki/play_phase.png)
+
 ---
 
 ### **Phase 3: Reward Phase**
@@ -37,6 +41,8 @@ In the **Reward Phase**, players are rewarded for their active participation in 
 2. For each transaction, a player is chosen to receive the reward.
 3. The reward (bitbel) is transferred to the selected player.
 
+![reward uml](https://github.com/Affidaty-SpA/trinci3/blob/main/wiki/reward_pahse.png)
+
 ---
 
 ### **Phase 4: Eviction Phase**
@@ -47,6 +53,8 @@ In the **Eviction Phase**, players who reach 0 life points are expelled from the
 1. If the leader fails to create a block, their life points are reduced.
 2. If the leader’s life points reach 0, they are removed from the list of players.
 3. The TCoin associated with the expelled player are returned.
+
+![eviction uml](https://github.com/Affidaty-SpA/trinci3/blob/main/wiki/eviction_phase.png)
 
 ---
 
